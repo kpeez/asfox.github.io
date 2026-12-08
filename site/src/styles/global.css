@@ -34,7 +34,7 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --paper: #fbfaf7;
   --paper-2: #f2efe9;
   --ink: #1d1b18;
@@ -48,8 +48,8 @@
   --band: #022851;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
     --paper: #0c1520;
     --paper-2: #121e2c;
     --ink: #ece7df;
@@ -62,7 +62,7 @@
     --focus: #ffd35c;
     --band: #021e3d;
   }
-}
+
 
 /* ---------- Base ---------- */
 @layer base {
@@ -183,20 +183,19 @@
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  .chip[aria-pressed='true'] {
+  :root[data-theme='dark'] .chip[aria-pressed='true'] {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--on-accent);
   }
-  .chip[aria-pressed='true'] .count {
+  :root[data-theme='dark'] .chip[aria-pressed='true'] .count {
     color: var(--on-accent);
   }
-  .btn-solid {
+  :root[data-theme='dark'] .btn-solid {
     background: var(--accent);
     color: var(--on-accent);
   }
-}
+
 
 /* ---------- Long-form prose ---------- */
 .prose-fox {
@@ -278,15 +277,14 @@
 }
 
 /* Shiki dual themes: light by default, dark under the dark scheme. */
-@media (prefers-color-scheme: dark) {
-  .astro-code,
-  .astro-code span {
+  :root[data-theme='dark'] .astro-code,
+  :root[data-theme='dark'] .astro-code span {
     color: var(--shiki-dark) !important;
     background-color: var(--shiki-dark-bg) !important;
     font-style: var(--shiki-dark-font-style) !important;
     font-weight: var(--shiki-dark-font-weight) !important;
   }
-}
+
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
