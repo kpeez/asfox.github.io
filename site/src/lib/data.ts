@@ -72,11 +72,11 @@ export const fmtDate = (d: Date) =>
 export const fmtMonth = (d: Date) => d.toLocaleDateString('en-US', { ...UTC, year: 'numeric', month: 'short' });
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
 
-/** Current members show the year they joined; alumni show the year they left (blank if unknown). */
+/** Current members: "Joined 2022". Alumni: the year they left, or a "20xx" placeholder until it is added. */
 export function years(start?: string, end?: string, current = false) {
   const year = (v?: string) => (v ? String(v).slice(0, 4) : undefined);
   if (current) return start ? `Joined ${year(start)}` : '';
-  return end ? `Left ${year(end)}` : '';
+  return end ? `${year(end)}` : '20xx';
 }
 
 export const typeLabel = { journal: 'Journal article', chapter: 'Chapter', preprint: 'Preprint' } as const;
