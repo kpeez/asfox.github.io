@@ -2,6 +2,7 @@
 // Solid Aggie Blue bar, pinned to the top in both color themes.
 // Menu on the left; theme toggle and the lab mark on the right.
 import BrainMark from './BrainMark.astro';
+import Search from './Search.astro';
 import { NAV, SITE } from '../site';
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || path.startsWith(href);
@@ -44,25 +45,38 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
       </ul>
     </nav>
 
-    <div class="flex items-center gap-2 sm:gap-3">
+    <div class="flex items-center gap-1.5 sm:gap-3">
+      <Search />
       <button
         id="theme-toggle"
         type="button"
-        class="grid size-11 place-items-center rounded-full text-white/80 hover:bg-white/10 hover:text-white"
-        aria-label="Switch to dark mode"
+        role="switch"
+        aria-checked="false"
+        aria-label="Dark mode"
+        title="Dark mode"
+        class="theme-switch relative inline-flex h-8 w-[3.75rem] shrink-0 items-center rounded-full border border-white/30 bg-white/10 px-1 hover:border-white/60"
       >
-        <svg class="i-moon size-[1.15rem]" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M13.5 9.6A5.75 5.75 0 016.4 2.5a5.75 5.75 0 107.1 7.1z"></path>
-        </svg>
-        <svg class="i-sun size-[1.15rem]" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <svg class="pointer-events-none absolute left-[0.45rem] size-3.5 text-white/60" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
           <circle cx="8" cy="8" r="2.75"></circle>
           <path d="M8 1.5v1.25M8 13.25v1.25M1.5 8h1.25M13.25 8h1.25M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"></path>
         </svg>
+        <svg class="pointer-events-none absolute right-[0.45rem] size-3.5 text-white/60" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13.5 9.6A5.75 5.75 0 016.4 2.5a5.75 5.75 0 107.1 7.1z"></path>
+        </svg>
+        <span class="theme-knob relative grid size-6 place-items-center rounded-full bg-white text-navy-900 shadow transition-transform duration-200">
+          <svg class="i-sun size-3.5" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="8" cy="8" r="2.75"></circle>
+            <path d="M8 1.5v1.25M8 13.25v1.25M1.5 8h1.25M13.25 8h1.25M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"></path>
+          </svg>
+          <svg class="i-moon size-3.5" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13.5 9.6A5.75 5.75 0 016.4 2.5a5.75 5.75 0 107.1 7.1z"></path>
+          </svg>
+        </span>
       </button>
       <a href="/" class="group flex items-center gap-3 rounded-md no-underline">
         <span class="flex flex-col items-end leading-none">
-          <span class="font-display text-[1.375rem] font-semibold tracking-tight text-white">{SITE.name}</span>
-          <span class="mt-1 hidden text-xs text-white/75 xl:block">{SITE.tagline}</span>
+          <span class="whitespace-nowrap font-display text-[1.375rem] font-semibold tracking-tight text-white">{SITE.name}</span>
+          <span class="mt-1 hidden text-xs text-white/75 2xl:block">{SITE.tagline}</span>
         </span>
         <span class="grid size-9 place-items-center rounded-[10px] bg-white/10 text-gold-400 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.12)]">
           <BrainMark class="w-7" strokeWidth={34} />
@@ -71,7 +85,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
     </div>
   </div>
 </header>
-<noscript><style>#site-nav{display:block!important;position:static!important;box-shadow:none!important}#nav-toggle,#theme-toggle{display:none!important}</style></noscript>
+<noscript><style>#site-nav{display:block!important;position:static!important;box-shadow:none!important}#nav-toggle,#theme-toggle,#search-open{display:none!important}</style></noscript>
 
 <script>
   const btn = document.getElementById('nav-toggle')!;
@@ -91,8 +105,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
   // Light/dark toggle. The theme itself is set before paint by the inline script in Base.astro.
   const root = document.documentElement;
   const toggle = document.getElementById('theme-toggle')!;
-  const label = () =>
-    toggle.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  const label = () => toggle.setAttribute('aria-checked', String(root.dataset.theme === 'dark'));
   label();
   toggle.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -127,14 +140,23 @@ const isCurrent = (href: string) => path === href || path.startsWith(href);
   #nav-toggle[aria-expanded='true'] .i-close {
     display: inline;
   }
-  .i-sun {
+  /* Theme switch: the knob slides right and shows the moon in dark mode, left with the sun in light. */
+  .i-moon {
     display: none;
+  }
+  :global(:root[data-theme='dark']) .theme-knob {
+    transform: translateX(1.625rem);
   }
   :global(:root[data-theme='dark']) .i-sun {
-    display: block;
+    display: none;
   }
   :global(:root[data-theme='dark']) .i-moon {
-    display: none;
+    display: block;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .theme-knob {
+      transition: none;
+    }
   }
   .nav-link[aria-current='page'] {
     text-decoration: underline;
