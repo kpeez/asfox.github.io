@@ -162,15 +162,15 @@ export interface Facet {
   options: { value: string; label: string; count: number }[];
 }
 
-type LinkIcon = 'scholar' | 'orcid' | 'github' | 'cv' | 'web';
+type LinkIcon = 'scholar' | 'orcid' | 'github' | 'cv' | 'web' | 'linkedin' | 'x' | 'bluesky';
 /** Known sites get a name and icon from their host; anything else uses its label or host name. */
 const KNOWN_SITES: { match: RegExp; label: string; icon: LinkIcon }[] = [
   { match: /(^|\.)github\.com$/, label: 'GitHub', icon: 'github' },
   { match: /^scholar\.google\./, label: 'Google Scholar', icon: 'scholar' },
   { match: /(^|\.)orcid\.org$/, label: 'ORCID', icon: 'orcid' },
-  { match: /(^|\.)linkedin\.com$/, label: 'LinkedIn', icon: 'web' },
-  { match: /(^|\.)bsky\.app$/, label: 'Bluesky', icon: 'web' },
-  { match: /(^|\.)(twitter|x)\.com$/, label: 'X (Twitter)', icon: 'web' },
+  { match: /(^|\.)linkedin\.com$/, label: 'LinkedIn', icon: 'linkedin' },
+  { match: /(^|\.)bsky\.app$/, label: 'Bluesky', icon: 'bluesky' },
+  { match: /(^|\.)(twitter|x)\.com$/, label: 'X (Twitter)', icon: 'x' },
 ];
 export function profileLinks(links: (string | { url: string; label?: string })[]) {
   return links.map((l) => {
