@@ -8,8 +8,9 @@ photo: ../../assets/people/andrew-fox.jpg
 photo_alt: Andrew S. Fox
 email: dfox@ucdavis.edu
 links:
-  scholar: https://scholar.google.com/citations?hl=en&user=oJ-tGWYAAAAJ
-  github: https://github.com/asfox
+  - https://scholar.google.com/citations?hl=en&user=oJ-tGWYAAAAJ
+  - https://github.com/asfox
+  - /cv/
 citation_names:
 - Fox AS
 - Fox AS*

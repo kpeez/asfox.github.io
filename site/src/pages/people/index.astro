@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import PersonPhoto from '../../components/PersonPhoto.astro';
 import SectionHead from '../../components/SectionHead.astro';
-import { getPeople, years } from '../../lib/data';
+import { alumniYear, getPeople } from '../../lib/data';
 
 const { current, alumni } = await getPeople();
 // The PI leads the page; everyone else follows in the grid (both in `order`).
@@ -89,10 +89,10 @@ const firstParagraph = (body = '') =>
                       <a class="link font-medium !text-ink" href={`/people/${p.id}/`}>
                         {p.data.name}
                       </a>
-                      <span class="text-sm tabular-nums text-ink-2">{years(p.data.start, p.data.end)}</span>
+                      <span class="text-sm tabular-nums text-ink-2">{alumniYear(p.data.degree, p.data.end)}</span>
                     </p>
                     <p class="mt-0.5 text-[0.95rem] text-ink-2">
-                      {p.data.role}
+                      {p.data.degree ?? p.data.role}
                       {p.data.now_at && <> · Now: {p.data.now_at}</>}
                     </p>
                   </li>

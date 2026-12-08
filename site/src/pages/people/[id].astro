@@ -6,7 +6,7 @@ import PersonPhoto from '../../components/PersonPhoto.astro';
 import PubEntry from '../../components/PubEntry.astro';
 import PresEntry from '../../components/PresEntry.astro';
 import Icon from '../../components/Icon.astro';
-import { getPeople, getPresentations, getPublications, years, type Person } from '../../lib/data';
+import { alumniYear, getPeople, getPresentations, getPublications, profileLinks, years, type Person } from '../../lib/data';
 import { SITE } from '../../site';
 
 export async function getStaticPaths() {
@@ -20,19 +20,15 @@ const { byId } = await getPeople();
 const pubs = (await getPublications()).filter((p) => p.data.lab_authors.includes(person.id));
 const pres = (await getPresentations()).filter((p) => p.data.lab_authors.includes(person.id));
 const current = d.status === 'current';
-const span = years(d.start, d.end, current);
+const span = current ? years(d.start, d.end, true) : alumniYear(d.degree, d.end);
 
 const links = [
-  d.email && { href: `mailto:${d.email}`, label: d.email, icon: 'mail' as const },
-  d.links.website && { href: d.links.website, label: 'Website', icon: 'web' as const },
-  d.links.scholar && { href: d.links.scholar, label: 'Google Scholar', icon: 'scholar' as const },
-  d.links.orcid && { href: d.links.orcid, label: 'ORCID', icon: 'orcid' as const },
-  d.links.github && { href: d.links.github, label: 'GitHub', icon: 'github' as const },
-  d.links.cv && { href: d.links.cv, label: 'CV', icon: 'cv' as const },
-].filter(Boolean) as { href: string; label: string; icon: 'mail' | 'web' | 'scholar' | 'orcid' | 'github' | 'cv' }[];
+  ...(d.email ? [{ href: `mailto:${d.email}`, label: d.email, icon: 'mail' as const, external: false }] : []),
+  ...profileLinks(d.links),
+];
 
 const og = d.photo ? (await getImage({ src: d.photo, width: 600, format: 'jpeg' })).src : undefined;
-const sameAs = [d.links.website, d.links.scholar, d.links.orcid, d.links.github].filter(Boolean);
+const sameAs = links.filter((l) => l.external && l.href.startsWith('http')).map((l) => l.href);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',

@@ -2,6 +2,7 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { SITE } from '../site';
 
 export type Pub = CollectionEntry<'publications'>;
 export type Pres = CollectionEntry<'presentations'>;
@@ -159,4 +160,40 @@ export interface Facet {
   name: string; // query key and entry data attribute, e.g. "type"
   label: string;
   options: { value: string; label: string; count: number }[];
+}
+
+type LinkIcon = 'scholar' | 'orcid' | 'github' | 'cv' | 'web';
+/** Known sites get a name and icon from their host; anything else uses its label or host name. */
+const KNOWN_SITES: { match: RegExp; label: string; icon: LinkIcon }[] = [
+  { match: /(^|\.)github\.com$/, label: 'GitHub', icon: 'github' },
+  { match: /^scholar\.google\./, label: 'Google Scholar', icon: 'scholar' },
+  { match: /(^|\.)orcid\.org$/, label: 'ORCID', icon: 'orcid' },
+  { match: /(^|\.)linkedin\.com$/, label: 'LinkedIn', icon: 'web' },
+  { match: /(^|\.)bsky\.app$/, label: 'Bluesky', icon: 'web' },
+  { match: /(^|\.)(twitter|x)\.com$/, label: 'X (Twitter)', icon: 'web' },
+];
+export function profileLinks(links: (string | { url: string; label?: string })[]) {
+  return links.map((l) => {
+    const url = typeof l === 'string' ? l : l.url;
+    const given = typeof l === 'string' ? undefined : l.label;
+    const isCv = /\/cv\/?$|cv[^/]*\.pdf$/i.test(url);
+    let host = '';
+    try {
+      host = new URL(url, SITE.url).hostname.replace(/^www\./, '');
+    } catch {}
+    const known = url.startsWith('/') ? undefined : KNOWN_SITES.find((s) => s.match.test(host));
+    return {
+      href: url,
+      label: given ?? known?.label ?? (isCv ? 'CV' : host),
+      icon: (isCv ? 'cv' : known?.icon ?? 'web') as LinkIcon,
+      external: !url.startsWith('/'),
+    };
+  });
+}
+
+/** Alumni label: "PhD 2026" when a degree is recorded, else the year they left ("20xx" until known). */
+export function alumniYear(degree?: string, end?: string) {
+  const year = years(undefined, end);
+  const abbr = degree?.split(',')[0].trim();
+  return abbr ? `${abbr} ${year}` : year;
 }

@@ -5,6 +5,8 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+// A full URL, or a path on this site such as /cv/.
+const linkUrl = z.string().refine((v) => v.startsWith('/') || URL.canParse(v), 'Expected a URL or a site path like /cv/');
 const legacy = z.array(z.string()).default([]); // old foxlab.ucdavis.edu paths that redirect here
 
 // One YAML file per paper, chapter, or preprint: src/content/publications/<id>.yaml
@@ -61,18 +63,25 @@ const people = defineCollection({
       start: z.string().optional(), // "2022-08"
       end: z.string().optional(),
       now_at: z.string().optional(), // alumni only
+      degree: z.string().optional(), // degree earned in the lab, e.g. "PhD, Neuroscience"
       photo: image().optional(),
       photo_alt: z.string().optional(),
       email: z.string().optional(),
+      // Any number of links, shown on the profile in this order. A bare URL is enough:
+      // GitHub, Google Scholar, ORCID, LinkedIn, Bluesky and X/Twitter get their name and
+      // icon automatically. Add a label for anything else:
+      //   links:
+      //     - https://github.com/asfox
+      //     - url: https://example.org/my-site
+      //       label: Personal website
       links: z
-        .object({
-          website: z.string().url().optional(),
-          scholar: z.string().url().optional(),
-          orcid: z.string().url().optional(),
-          github: z.string().url().optional(),
-          cv: z.string().optional(),
-        })
-        .default({}),
+        .array(
+          z.union([
+            linkUrl,
+            z.object({ url: linkUrl, label: z.string().optional() }),
+          ]),
+        )
+        .default([]),
       citation_names: z.array(z.string()).default([]), // spellings in author lists, e.g. ["Fox AS"]
       legacy,
     }),

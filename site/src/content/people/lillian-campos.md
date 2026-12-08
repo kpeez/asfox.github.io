@@ -2,6 +2,7 @@
 name: Lillian J. Campos
 role: Graduate Student (Psychology)
 status: alumni
+degree: "PhD, Biological Psychology"
 order: 21
 start: 2017-01
 end: "2026"

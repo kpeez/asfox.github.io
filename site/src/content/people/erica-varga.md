@@ -2,6 +2,7 @@
 name: Erica Varga
 role: Graduate Student (Neuroscience)
 status: alumni
+degree: "PhD, Neuroscience"
 order: 23
 start: 2022-06
 end: "2026"

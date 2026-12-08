@@ -2,6 +2,7 @@
 name: Dan Holley
 role: Graduate Student (Psychology)
 status: alumni
+degree: "PhD, Biological Psychology"
 order: 22
 start: 2017-10
 now_at: Lead Data Scientist at Clarity Innovations and clinical research lead at Neuroflow
