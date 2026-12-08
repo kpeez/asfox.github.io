@@ -1,7 +1,7 @@
 ---
 title: "CBS13 News covers the lab's American Journal of Psychiatry paper"
 date: 2024-11-01
-summary: "A CBS13 News segment covered the lab's recent paper in the American Journal of Psychiatry."
+summary: "Work from the Fox Lab was featured on the nightly news. This brief news feature focuses on our recent paper published in the American Journal of Psychiatry."
 legacy:
   - "/fox-work-featured-on-the-cbs13-news.html"
 ---

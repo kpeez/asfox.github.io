@@ -4,6 +4,7 @@ role: Graduate Student (Psychology)
 status: alumni
 order: 21
 start: 2017-01
+end: "2026"
 photo: ../../assets/people/lillian-campos.jpg
 photo_alt: Lillian J. Campos
 citation_names:

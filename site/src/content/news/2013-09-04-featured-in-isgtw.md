@@ -1,7 +1,7 @@
 ---
 title: "iSGTW covers research on heritable brain function and anxiety"
 date: 2013-09-04
-summary: "International Science Grid This Week (iSGTW) covered the lab's work on the heritability of brain function and individual differences in anxiety, which used the Open Science Grid."
+summary: "Some of my research was recently featured in international science grid this week (iSGTW), an international weekly online publication that covers distributed computing and the research it enables."
 legacy:
   - "/featured-in-isgtw.html"
 ---

@@ -1,7 +1,7 @@
 ---
 title: "NPR's Second Opinion discusses research on uncertainty and anxiety"
 date: 2024-07-28
-summary: "NPR's Second Opinion considered the implications of the lab's Computational Psychiatry paper on why not knowing when something bad will happen makes us anxious."
+summary: "Work from the Fox Lab was featured on NPR. This brief news feature focuses on our recent paper published in Computational Psychiatry."
 legacy:
   - "/fox-work-featured-on-nprs-second-opinion.html"
 ---

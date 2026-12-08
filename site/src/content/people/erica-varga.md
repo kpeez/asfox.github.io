@@ -4,6 +4,7 @@ role: Graduate Student (Neuroscience)
 status: alumni
 order: 23
 start: 2022-06
+end: "2026"
 photo: ../../assets/people/erica-varga.jpg
 photo_alt: Erica Varga
 citation_names:
