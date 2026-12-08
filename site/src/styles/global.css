@@ -64,6 +64,17 @@
   }
 
 
+/* Unlayered on purpose: a host that wraps this page (a preview viewer, say) may set body styles
+   without a cascade layer, and unlayered rules beat every rule inside @layer base. */
+:root body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
 /* ---------- Base ---------- */
 @layer base {
   html {

@@ -64,7 +64,7 @@ const jsonLd = {
     themes.length > 0 && (
       <section class="wrap pt-16 sm:pt-24" aria-labelledby="themes-title">
         <SectionHead id="themes-title" title="Research" href="/research/" linkLabel="All research themes" />
-        <ol class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ol class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {themes.map((t, i) => (
             <li class="group relative">
               <ThemeIcon id={t.id} n={i + 1} class="size-14" />
