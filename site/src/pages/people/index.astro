@@ -10,6 +10,13 @@ const { current, alumni } = await getPeople();
 const isPI = (role: string) => /principal investigator/i.test(role);
 const leads = current.filter((p) => isPI(p.data.role));
 const members = current.filter((p) => !isPI(p.data.role));
+// Alumni in two groups: people who held a paid lab position (postdocs, graduate students,
+// research specialists, visiting researchers), then undergraduates who worked for credit.
+const isUndergrad = (role: string) => /undergraduate/i.test(role);
+const alumniGroups = [
+  { id: 'alumni-researchers', title: 'Postdocs, graduate students and research staff', people: alumni.filter((p) => !isUndergrad(p.data.role)) },
+  { id: 'alumni-undergraduates', title: 'Undergraduate researchers', people: alumni.filter((p) => isUndergrad(p.data.role)) },
+].filter((g) => g.people.length > 0);
 const firstParagraph = (body = '') =>
   body
     .split(/\n\s*\n/)
@@ -19,7 +26,7 @@ const firstParagraph = (body = '') =>
     .replace(/[*_`]/g, '');
 ---
 <Base title="People" description="Current members and alumni of the Fox Lab at UC Davis.">
-  <PageHeader title="People" intro={`The ${current.length} people in the lab now, and the alumni who trained here.`} />
+  <PageHeader title="People" />
 
   <div class="wrap">
     <section aria-labelledby="current" class="pt-12 sm:pt-14">
@@ -72,22 +79,27 @@ const firstParagraph = (body = '') =>
       alumni.length > 0 && (
         <section aria-labelledby="alumni" class="mt-24">
           <SectionHead id="alumni" title="Alumni" />
-          <ul class="grid md:grid-cols-2 md:gap-x-10">
-            {alumni.map((p) => (
-              <li class="border-b border-line py-4">
-                <p class="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <a class="link font-medium !text-ink" href={`/people/${p.id}/`}>
-                    {p.data.name}
-                  </a>
-                  <span class="text-sm tabular-nums text-ink-2">{years(p.data.start, p.data.end)}</span>
-                </p>
-                <p class="mt-0.5 text-[0.95rem] text-ink-2">
-                  {p.data.role}
-                  {p.data.now_at && <> · Now: {p.data.now_at}</>}
-                </p>
-              </li>
-            ))}
-          </ul>
+          {alumniGroups.map((g) => (
+            <>
+              <h3 id={g.id} class="mt-10 font-display text-[1.35rem] leading-tight">{g.title}</h3>
+              <ul class="mt-2 grid md:grid-cols-2 md:gap-x-10" aria-labelledby={g.id}>
+                {g.people.map((p) => (
+                  <li class="border-b border-line py-4">
+                    <p class="flex flex-wrap items-baseline justify-between gap-x-3">
+                      <a class="link font-medium !text-ink" href={`/people/${p.id}/`}>
+                        {p.data.name}
+                      </a>
+                      <span class="text-sm tabular-nums text-ink-2">{years(p.data.start, p.data.end)}</span>
+                    </p>
+                    <p class="mt-0.5 text-[0.95rem] text-ink-2">
+                      {p.data.role}
+                      {p.data.now_at && <> · Now: {p.data.now_at}</>}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
         </section>
       )
     }

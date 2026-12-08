@@ -2,7 +2,7 @@
 name: Lillian J. Campos
 role: Graduate Student (Psychology)
 status: alumni
-order: 24
+order: 21
 start: 2017-01
 photo: ../../assets/people/lillian-campos.jpg
 photo_alt: Lillian J. Campos

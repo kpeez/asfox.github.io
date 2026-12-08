@@ -2,7 +2,7 @@
 name: Rani Purewal
 role: Graduate Student (Psychology)
 status: current
-order: 13
+order: 7
 start: 2022-09
 photo: ../../assets/people/rani-purewal.jpg
 photo_alt: Rani Purewal

@@ -2,7 +2,7 @@
 name: Shawn Kamboj
 role: Graduate Student (Psychology)
 status: current
-order: 10
+order: 4
 start: 2019-09
 photo: ../../assets/people/shawn-kamboj.jpg
 photo_alt: Shawn Kamboj

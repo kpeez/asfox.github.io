@@ -2,7 +2,7 @@
 name: Jairo Chavez
 role: Graduate Student (Psychology)
 status: current
-order: 14
+order: 6
 start: 2022-09
 photo: ../../assets/people/jairo-chavez.jpg
 photo_alt: Jairo Chavez

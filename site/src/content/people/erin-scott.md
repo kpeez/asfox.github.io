@@ -2,7 +2,7 @@
 name: Erin Scott
 role: Graduate Student (Neuroscience)
 status: current
-order: 11
+order: 5
 start: 2022-04
 photo: ../../assets/people/erin-scott.jpg
 photo_alt: Erin Scott

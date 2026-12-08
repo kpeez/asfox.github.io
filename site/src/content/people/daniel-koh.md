@@ -2,7 +2,7 @@
 name: Daniel Koh
 role: Junior Research Specialist
 status: alumni
-order: 21
+order: 25
 start: 2020-06
 photo: ../../assets/people/daniel-koh.jpg
 photo_alt: Daniel Koh

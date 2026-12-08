@@ -2,7 +2,7 @@
 name: Brian B. Drwecki
 role: Visiting Faculty Researcher
 status: alumni
-order: 30
+order: 26
 start: 2017-10
 now_at: Associate professor of psychology at Regis University, Denver, Colorado
 photo: ../../assets/people/brian-drwecki.jpg

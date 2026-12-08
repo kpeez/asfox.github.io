@@ -2,7 +2,7 @@
 name: Jacqueline S. Marcil
 role: Undergraduate Research Assistant
 status: alumni
-order: 34
+order: 33
 start: 2017-04
 now_at: Master’s degree student in Clinical Psychology at the University of San Diego
 photo: ../../assets/people/jacqueline-marcil.jpg

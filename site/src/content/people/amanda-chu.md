@@ -2,7 +2,7 @@
 name: Amanda Chu
 role: Junior Research Specialist
 status: alumni
-order: 22
+order: 24
 start: 2017-01
 now_at: Psychology graduate student working with Dr. McDannald at Boston College
 photo: ../../assets/people/amanda-chu.jpg

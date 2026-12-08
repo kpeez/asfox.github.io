@@ -2,7 +2,7 @@
 name: Ella Queen
 role: Undergraduate Research Assistant
 status: alumni
-order: 32
+order: 30
 start: 2018-01
 now_at: Software Engineer at Google
 photo: ../../assets/people/ella-queen.jpg

@@ -2,7 +2,7 @@
 name: Mesude Okhan
 role: Graduate Student (Psychology)
 status: current
-order: 15
+order: 8
 start: 2025-09
 photo: ../../assets/people/mesude-okhan.jpg
 photo_alt: Mesude Okhan

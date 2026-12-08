@@ -1,7 +1,7 @@
 ---
-title: "Fox work featured on Cover of Biological Psychiatry"
+title: "Biological Psychiatry cover draws on the lab's primate anxiety research"
 date: 2021-04-01
-summary: "Work from Fox was shown on the cover of the Biological Psychiatry special issue on Pediatric Anxiety Disorders."
+summary: "The cover of the Biological Psychiatry special issue on pediatric anxiety disorders uses an image from a Kenwood and Kalin review that draws heavily on work by Fox and colleagues."
 image: "../../assets/content/news/fox-work-featured-on-cover-of-biological-psychiatry/BiologicalPsychiatry_04012021_cover.tif.jpg"
 image_alt: "Cover of the April 1, 2021 issue of Biological Psychiatry"
 legacy:

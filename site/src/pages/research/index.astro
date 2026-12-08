@@ -12,10 +12,9 @@ const pubs = await getPublications();
 const { byId } = await getPeople();
 const mission = await getEntry('pages', 'mission');
 const funding = await getEntry('pages', 'funding');
-const anyDraft = themes.some((t) => t.data.draft);
 ---
 <Base title="Research" description={mission?.data.description ?? 'Research themes of the Fox Lab at UC Davis.'}>
-  <PageHeader title="Research" intro={mission?.data.description}>
+  <PageHeader title="Research">
     <p class="mt-4 flex flex-wrap gap-x-6 gap-y-1 text-[0.95rem]">
       {mission && <a class="link" href="/mission/">Read the lab mission</a>}
       {funding && <a class="link" href="/funding/">Current funding</a>}
@@ -26,7 +25,7 @@ const anyDraft = themes.some((t) => t.data.draft);
     {
       themes.length > 0 && (
         <nav aria-label="Research themes" class="mt-10">
-          <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {themes.map((t, i) => (
               <li>
                 <a href={`#${t.id}`} class="flex h-full items-center gap-3 rounded-lg border border-line p-4 no-underline transition-colors hover:border-line-strong hover:bg-paper-2">
@@ -36,11 +35,6 @@ const anyDraft = themes.some((t) => t.data.draft);
               </li>
             ))}
           </ol>
-          {anyDraft && (
-            <p class="mt-4 text-sm text-ink-2">
-              Themes marked <span class="draft-tag">Draft</span> are summaries awaiting review by the PI.
-            </p>
-          )}
         </nav>
       )
     }
@@ -57,19 +51,10 @@ const anyDraft = themes.some((t) => t.data.draft);
                 {t.data.title}
                 {t.data.draft && <span class="draft-tag ml-2 align-middle">Draft</span>}
               </h2>
-              <p class="mt-3 max-w-[60ch] text-lg text-ink-2">{t.data.short}</p>
               <div class="prose prose-fox mt-6">
                 <Content />
               </div>
             </div>
-            {t.data.grants.length > 0 && (
-              <div class="mt-8 self-start rounded-lg bg-paper-2 p-5 lg:mt-14">
-                <h3 id={`g-${t.id}`} class="font-sans text-sm font-semibold text-ink">Funding</h3>
-                <ul class="mt-2 grid gap-1.5 text-[0.95rem] text-ink-2">
-                  {t.data.grants.map((g) => <li>{g}</li>)}
-                </ul>
-              </div>
-            )}
             {papers.length > 0 && (
               <div class="lg:col-span-2 mt-8">
                 <h3 class="font-sans text-sm font-semibold text-ink">Selected papers</h3>

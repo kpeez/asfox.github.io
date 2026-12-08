@@ -2,7 +2,7 @@
 name: Ruriko A. Imai
 role: Undergraduate Research Assistant
 status: alumni
-order: 33
+order: 32
 start: 2017-10
 now_at: Data Scientist at IBM Japan
 photo: ../../assets/people/ruriko-imai.jpg
